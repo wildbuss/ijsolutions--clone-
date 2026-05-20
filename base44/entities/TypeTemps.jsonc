@@ -1,0 +1,40 @@
+{
+  "name": "TypeTemps",
+  "type": "object",
+  "properties": {
+    "nom": {
+      "type": "string",
+      "description": "Ex: R\u00e9gulier, Overtime, Double temps"
+    },
+    "multiplicateur": {
+      "type": "number",
+      "default": 1,
+      "description": "Ex: 1.0, 1.5, 2.0"
+    },
+    "actif": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "nom"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "PhotoGalerie",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string",
+      "description": "ID du projet associ\u00e9"
+    },
+    "projet_nom": {
+      "type": "string",
+      "description": "Nom du projet (snapshot)"
+    },
+    "titre": {
+      "type": "string",
+      "description": "Titre de la photo"
+    },
+    "zone": {
+      "type": "string",
+      "description": "Zone du chantier (ex: Fondations, Toiture, Int\u00e9rieur)"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "URL de la photo stock\u00e9e"
+    },
+    "annotations": {
+      "type": "string",
+      "description": "Annotations/notes sur la photo"
+    },
+    "date_photo": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de la photo"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude si g\u00e9olocalis\u00e9e"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude si g\u00e9olocalis\u00e9e"
+    },
+    "pris_par": {
+      "type": "string",
+      "description": "Email de la personne qui a pris la photo"
+    }
+  },
+  "required": [
+    "projet_id",
+    "photo_url"
+  ]
+}

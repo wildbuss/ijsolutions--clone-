@@ -1,0 +1,87 @@
+{
+  "name": "HistoriqueModification",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "projet_nom": {
+      "type": "string"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "ODCP",
+        "BonTravail",
+        "Reunion",
+        "Livrable",
+        "StockChantier",
+        "Projet"
+      ]
+    },
+    "document_id": {
+      "type": "string"
+    },
+    "document_titre": {
+      "type": "string"
+    },
+    "document_numero": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "creation",
+        "modification",
+        "suppression",
+        "statut_change",
+        "approbation",
+        "refus"
+      ]
+    },
+    "ancien_statut": {
+      "type": "string"
+    },
+    "nouveau_statut": {
+      "type": "string"
+    },
+    "effectue_par": {
+      "type": "string"
+    },
+    "details": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_type",
+    "document_id",
+    "action"
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

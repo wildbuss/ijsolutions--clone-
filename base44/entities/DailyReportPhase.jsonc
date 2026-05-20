@@ -1,0 +1,107 @@
+{
+  "name": "DailyReportPhase",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "dossier_id": {
+      "type": "string"
+    },
+    "finance_activity_id": {
+      "type": "string"
+    },
+    "activite_nom": {
+      "type": "string"
+    },
+    "activite_code": {
+      "type": "string"
+    },
+    "numero_phase": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "en_cours",
+        "complete",
+        "bloque"
+      ],
+      "default": "en_cours"
+    },
+    "avancement_pct": {
+      "type": "number",
+      "default": 0
+    },
+    "total_heures": {
+      "type": "number",
+      "default": 0
+    },
+    "commentaires": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "dossier_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.dossier_id": {
+            "$in": "{{user.dossiers}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

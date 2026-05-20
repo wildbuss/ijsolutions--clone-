@@ -1,0 +1,72 @@
+{
+  "name": "AzureUser",
+  "type": "object",
+  "properties": {
+    "azure_id": {
+      "type": "string",
+      "description": "Azure AD Object ID"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "displayName Azure AD"
+    },
+    "email": {
+      "type": "string",
+      "description": "mail ou userPrincipalName"
+    },
+    "job_title": {
+      "type": "string",
+      "description": "jobTitle Azure AD"
+    },
+    "department": {
+      "type": "string",
+      "description": "department Azure AD"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "synced_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

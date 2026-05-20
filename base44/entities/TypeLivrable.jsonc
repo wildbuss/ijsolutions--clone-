@@ -1,0 +1,58 @@
+{
+  "name": "TypeLivrable",
+  "type": "object",
+  "properties": {
+    "nom": {
+      "type": "string"
+    },
+    "etapes_defaut": {
+      "type": "array",
+      "description": "\u00c9tapes de flux de travail par d\u00e9faut pour ce type",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "statut": {
+            "type": "string",
+            "enum": [
+              "a_faire",
+              "en_cours",
+              "termine"
+            ],
+            "default": "a_faire"
+          }
+        }
+      }
+    },
+    "actif": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "nom"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

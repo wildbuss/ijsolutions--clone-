@@ -1,0 +1,26 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "user"
+      ],
+      "default": "user"
+    },
+    "azure_id": {
+      "type": "string",
+      "description": "Azure AD object ID"
+    },
+    "job_title": {
+      "type": "string",
+      "description": "Titre du poste"
+    },
+    "department": {
+      "type": "string",
+      "description": "D\u00e9partement"
+    }
+  }
+}

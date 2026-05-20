@@ -1,0 +1,61 @@
+{
+  "name": "TachePlanification",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string",
+      "description": "ID du projet associ\u00e9"
+    },
+    "projet_nom": {
+      "type": "string",
+      "description": "Nom du projet (snapshot)"
+    },
+    "titre": {
+      "type": "string",
+      "description": "Titre de la t\u00e2che"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description de la t\u00e2che"
+    },
+    "date_debut": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de d\u00e9but de la t\u00e2che"
+    },
+    "date_fin": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de fin de la t\u00e2che"
+    },
+    "responsable": {
+      "type": "string",
+      "description": "Personne responsable de la t\u00e2che"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "planifiee",
+        "en_cours",
+        "completee"
+      ],
+      "default": "planifiee",
+      "description": "Statut de la t\u00e2che"
+    },
+    "ordre": {
+      "type": "number",
+      "default": 0,
+      "description": "Ordre d'affichage"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes additionnelles"
+    }
+  },
+  "required": [
+    "projet_id",
+    "titre",
+    "date_debut",
+    "date_fin"
+  ]
+}

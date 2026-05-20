@@ -1,0 +1,70 @@
+{
+  "name": "DbLocaleEntry",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "description": "Cat\u00e9gorie de la valeur (ex: Contrat, MethodeComptable, Responsable, Lieu...)"
+    },
+    "valeur": {
+      "type": "string",
+      "description": "Valeur de l'entr\u00e9e"
+    },
+    "projet_id": {
+      "type": "string",
+      "description": "ID du projet associ\u00e9 (optionnel, pour valeurs sp\u00e9cifiques \u00e0 un projet)"
+    },
+    "actif": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "type",
+    "valeur"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "data.projet_id": null
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

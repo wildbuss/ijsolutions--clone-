@@ -1,0 +1,92 @@
+{
+  "name": "BudgetProjet",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "projet_nom": {
+      "type": "string"
+    },
+    "budget_initial": {
+      "type": "number",
+      "default": 0,
+      "description": "Budget initial approuv\u00e9"
+    },
+    "budget_main_oeuvre": {
+      "type": "number",
+      "default": 0
+    },
+    "budget_equipements": {
+      "type": "number",
+      "default": 0
+    },
+    "budget_materiaux": {
+      "type": "number",
+      "default": 0
+    },
+    "budget_sous_traitance": {
+      "type": "number",
+      "default": 0
+    },
+    "budget_divers": {
+      "type": "number",
+      "default": 0
+    },
+    "annee": {
+      "type": "number",
+      "description": "Ann\u00e9e du budget"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "projet_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

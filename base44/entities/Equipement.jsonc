@@ -1,0 +1,72 @@
+{
+  "name": "Equipement",
+  "type": "object",
+  "properties": {
+    "nom": {
+      "type": "string"
+    },
+    "categorie": {
+      "type": "string"
+    },
+    "numero_serie": {
+      "type": "string"
+    },
+    "unite": {
+      "type": "string",
+      "description": "Ex: Heure, Jour, Semaine, Mois"
+    },
+    "taux": {
+      "type": "number",
+      "default": 0,
+      "description": "Taux par unit\u00e9 en $"
+    },
+    "taux_heure": {
+      "type": "number",
+      "default": 0
+    },
+    "taux_jour": {
+      "type": "number",
+      "default": 0
+    },
+    "taux_semaine": {
+      "type": "number",
+      "default": 0
+    },
+    "taux_mois": {
+      "type": "number",
+      "default": 0
+    },
+    "actif": {
+      "type": "boolean",
+      "default": true
+    },
+    "cree_par": {
+      "type": "string"
+    },
+    "cree_le": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "nom"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

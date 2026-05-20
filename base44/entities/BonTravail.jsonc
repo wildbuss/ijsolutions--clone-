@@ -1,0 +1,310 @@
+{
+  "name": "BonTravail",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string",
+      "description": "Ex: BT-00001"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "en_finalisation",
+        "pret_revision",
+        "ferme"
+      ],
+      "default": "en_finalisation"
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "contrat": {
+      "type": "string"
+    },
+    "commande_par": {
+      "type": "string"
+    },
+    "date_travaux": {
+      "type": "string",
+      "format": "date"
+    },
+    "effectue_le": {
+      "type": "string",
+      "format": "date"
+    },
+    "reference_mode": {
+      "type": "string",
+      "enum": [
+        "description",
+        "odcp"
+      ],
+      "default": "description"
+    },
+    "reference_description": {
+      "type": "string",
+      "description": "HTML \u2014 description libre"
+    },
+    "reference_odcp_id": {
+      "type": "string",
+      "description": "UUID de l'ODCP li\u00e9"
+    },
+    "description": {
+      "type": "string"
+    },
+    "meteo": {
+      "type": "object"
+    },
+    "lignes_main_oeuvre": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "employe": {
+            "type": "string"
+          },
+          "metier_id": {
+            "type": "string"
+          },
+          "metier_titre": {
+            "type": "string"
+          },
+          "taux_hr": {
+            "type": "number"
+          },
+          "heures": {
+            "type": "number"
+          },
+          "prime_id": {
+            "type": "string"
+          },
+          "prime_nom": {
+            "type": "string"
+          },
+          "prime_montant": {
+            "type": "number"
+          },
+          "type_temps_id": {
+            "type": "string"
+          },
+          "type_temps_nom": {
+            "type": "string"
+          },
+          "multiplicateur": {
+            "type": "number"
+          },
+          "sous_total": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "lignes_machinerie": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "equipement_id": {
+            "type": "string"
+          },
+          "equipement_nom": {
+            "type": "string"
+          },
+          "unite": {
+            "type": "string"
+          },
+          "taux": {
+            "type": "number"
+          },
+          "quantite": {
+            "type": "number"
+          },
+          "num_facture": {
+            "type": "string"
+          },
+          "sous_total": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "lignes_materiaux": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "materiau_id": {
+            "type": "string"
+          },
+          "materiau_nom": {
+            "type": "string"
+          },
+          "unite": {
+            "type": "string"
+          },
+          "prix_unitaire": {
+            "type": "number"
+          },
+          "quantite": {
+            "type": "number"
+          },
+          "num_facture": {
+            "type": "string"
+          },
+          "sous_total": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "total_main_oeuvre": {
+      "type": "number",
+      "default": 0
+    },
+    "total_machinerie": {
+      "type": "number",
+      "default": 0
+    },
+    "total_materiaux": {
+      "type": "number",
+      "default": 0
+    },
+    "sous_total": {
+      "type": "number",
+      "default": 0
+    },
+    "montant_total": {
+      "type": "number",
+      "default": 0
+    },
+    "commentaires": {
+      "type": "string"
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "locked_at": {
+      "type": "string",
+      "description": "ISO datetime du verrouillage"
+    },
+    "locked_by": {
+      "type": "string",
+      "description": "Nom de l'utilisateur qui a verrouill\u00e9"
+    },
+    "signatures_securisees": {
+      "type": "array",
+      "description": "Signatures s\u00e9curis\u00e9es avec hash d'int\u00e9grit\u00e9",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personne": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "signed_at": {
+            "type": "string"
+          },
+          "signature_hash": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "projet_id",
+    "titre"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.commande_par": "{{user.full_name}}"
+        },
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "data.commande_par": "{{user.full_name}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

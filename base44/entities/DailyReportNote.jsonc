@@ -1,0 +1,97 @@
+{
+  "name": "DailyReportNote",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "dossier_id": {
+      "type": "string"
+    },
+    "type_note": {
+      "type": "string",
+      "enum": [
+        "general",
+        "securite",
+        "qualite",
+        "directive"
+      ],
+      "default": "general"
+    },
+    "contenu": {
+      "type": "string"
+    },
+    "auteur_id": {
+      "type": "string"
+    },
+    "auteur_nom": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "dossier_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.auteur_id": "{{user.id}}"
+        },
+        {
+          "data.dossier_id": {
+            "$in": "{{user.dossiers}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.auteur_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

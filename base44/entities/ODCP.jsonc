@@ -1,0 +1,334 @@
+{
+  "name": "ODCP",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string",
+      "description": "Ex: ODCP-00001"
+    },
+    "numero_revision": {
+      "type": "number",
+      "default": 1
+    },
+    "titre": {
+      "type": "string"
+    },
+    "titre_odcp": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "ebauche",
+        "en_att_tarifs",
+        "en_att_ne_pas_proceder",
+        "en_att_revise",
+        "approuve"
+      ],
+      "default": "ebauche"
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "contrat": {
+      "type": "string"
+    },
+    "cree_par": {
+      "type": "string",
+      "description": "ID utilisateur"
+    },
+    "cree_par_name": {
+      "type": "string",
+      "description": "Nom statique de l'auteur"
+    },
+    "a_destinataire": {
+      "type": "string"
+    },
+    "de_expediteur": {
+      "type": "string"
+    },
+    "ordre_changement_contrat": {
+      "type": "string"
+    },
+    "changement_sur_chantier": {
+      "type": "boolean",
+      "default": false
+    },
+    "methode_comptable": {
+      "type": "string"
+    },
+    "impact_echeancier": {
+      "type": "string"
+    },
+    "date_soumission": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_reception_ordre_signe": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_envoi": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_echeance": {
+      "type": "string",
+      "format": "date"
+    },
+    "execute": {
+      "type": "boolean",
+      "default": false
+    },
+    "paye_en_totalite": {
+      "type": "boolean",
+      "default": false
+    },
+    "description": {
+      "type": "string"
+    },
+    "reference_texte": {
+      "type": "string",
+      "description": "HTML - R\u00e9f\u00e9rence RichText"
+    },
+    "statut_reponse": {
+      "type": "string",
+      "enum": [
+        "attente",
+        "finalise"
+      ],
+      "default": "attente"
+    },
+    "commentaire": {
+      "type": "string",
+      "description": "HTML - Commentaire RichText"
+    },
+    "montant_base": {
+      "type": "number",
+      "default": 0
+    },
+    "montant_total": {
+      "type": "number",
+      "default": 0
+    },
+    "lignes_sommaire": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "quantite": {
+            "type": "number"
+          },
+          "unite": {
+            "type": "string"
+          },
+          "cout_unitaire": {
+            "type": "number"
+          },
+          "marge": {
+            "type": "number"
+          },
+          "sous_total": {
+            "type": "number"
+          },
+          "bt_id": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "bt_lies": {
+      "type": "array",
+      "description": "BT li\u00e9s avec montant et label",
+      "items": {
+        "type": "object",
+        "properties": {
+          "bt_id": {
+            "type": "string"
+          },
+          "numero": {
+            "type": "string"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "montant": {
+            "type": "number"
+          },
+          "statut": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "supplements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "montant": {
+            "type": "number"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "flux_travail": {
+      "type": "object",
+      "description": "Flux de travail (non imprim\u00e9 PDF)"
+    },
+    "etapes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "signature_soumis": {
+      "type": "string"
+    },
+    "signature_approuve": {
+      "type": "string"
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "locked_at": {
+      "type": "string",
+      "description": "ISO datetime du verrouillage"
+    },
+    "locked_by": {
+      "type": "string",
+      "description": "Nom de l'utilisateur qui a verrouill\u00e9"
+    },
+    "signatures_securisees": {
+      "type": "array",
+      "description": "Signatures s\u00e9curis\u00e9es avec hash d'int\u00e9grit\u00e9",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personne": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "adresse": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "signed_at": {
+            "type": "string"
+          },
+          "signature_hash": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "projet_id",
+    "titre"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.responsable_id": "{{user.id}}"
+        },
+        {
+          "data.a_destinataire": "{{user.email}}"
+        },
+        {
+          "data.de_expediteur": "{{user.email}}"
+        },
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "data.responsable_id": "{{user.id}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

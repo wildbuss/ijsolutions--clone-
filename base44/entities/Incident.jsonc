@@ -1,0 +1,354 @@
+{
+  "name": "Incident",
+  "type": "object",
+  "properties": {
+    "titre": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string"
+    },
+    "type_incident": {
+      "type": "string",
+      "enum": [
+        "Accident",
+        "Quasi-accident",
+        "Incident mat\u00e9riel",
+        "Incident environnemental",
+        "Mort",
+        "Autre"
+      ]
+    },
+    "declaration_type": {
+      "type": "string",
+      "enum": [
+        "a_declarer",
+        "prive"
+      ],
+      "default": "a_declarer"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "initie",
+        "ouvert",
+        "ferme"
+      ],
+      "default": "initie"
+    },
+    "date_incident": {
+      "type": "string",
+      "format": "date"
+    },
+    "heure_evenement": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "date_enlevement": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_cloture": {
+      "type": "string",
+      "format": "date"
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "rapporte_par": {
+      "type": "string"
+    },
+    "projet_id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "description": "HTML"
+    },
+    "blessures": {
+      "type": "string"
+    },
+    "dommages_materiels": {
+      "type": "string"
+    },
+    "actions_immediates": {
+      "type": "string"
+    },
+    "mesures_preventives": {
+      "type": "string"
+    },
+    "articles_reference": {
+      "type": "string",
+      "description": "HTML"
+    },
+    "articles_reference_pj": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "enqueteur": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cree_par": {
+      "type": "string"
+    },
+    "cree_par_name": {
+      "type": "string"
+    },
+    "ferme_par": {
+      "type": "string"
+    },
+    "ferme_le": {
+      "type": "string"
+    },
+    "entreprise_concernee_id": {
+      "type": "string"
+    },
+    "entreprise_concernee_nom": {
+      "type": "string"
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "danger_selection": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "danger": {
+      "type": "string"
+    },
+    "condition_selection": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "condition_travail": {
+      "type": "string"
+    },
+    "comportement_selection": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "comportement_fautif": {
+      "type": "string"
+    },
+    "enquete_pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "traitement_requis": {
+      "type": "boolean",
+      "default": false
+    },
+    "type_blessure": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "jours_absence": {
+      "type": "number",
+      "default": 0
+    },
+    "date_retour_travail": {
+      "type": "string",
+      "format": "date"
+    },
+    "nom_fournisseur_traitement": {
+      "type": "string"
+    },
+    "traite_urgences": {
+      "type": "boolean",
+      "default": false
+    },
+    "parties_corps_affectees": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "jours_travail_restreint": {
+      "type": "number",
+      "default": 0
+    },
+    "date_deces": {
+      "type": "string",
+      "format": "date"
+    },
+    "centre_traitement": {
+      "type": "string"
+    },
+    "hospitalise": {
+      "type": "boolean",
+      "default": false
+    },
+    "distribution_users": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "distribution_groupes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notifier_utilisateurs": {
+      "type": "boolean",
+      "default": false
+    },
+    "signature_image": {
+      "type": "string"
+    },
+    "signature_date": {
+      "type": "string"
+    },
+    "signature_par": {
+      "type": "string"
+    },
+    "sync_statut": {
+      "type": "string",
+      "default": "pending"
+    },
+    "sync_date": {
+      "type": "string"
+    },
+    "email_statuts": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "locked_at": {
+      "type": "string"
+    },
+    "locked_by": {
+      "type": "string"
+    },
+    "signatures_securisees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personne": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "signed_at": {
+            "type": "string"
+          },
+          "signature_hash": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "titre"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.rapporte_par": "{{user.full_name}}"
+        },
+        {
+          "data.enqueteur": "{{user.full_name}}"
+        },
+        {
+          "data.distribution_users": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "inspecteur"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "data.rapporte_par": "{{user.full_name}}",
+          "data.is_locked": false
+        },
+        {
+          "data.enqueteur": "{{user.full_name}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

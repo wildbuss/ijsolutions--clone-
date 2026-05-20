@@ -1,0 +1,398 @@
+{
+  "name": "Livrable",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string",
+      "description": "Ex: AB-000001, L-000001"
+    },
+    "numero_revision": {
+      "type": "string",
+      "description": "Format PREFIX-XXX",
+      "default": "L-001"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "type_livrable": {
+      "type": "string",
+      "enum": [
+        "AB",
+        "AI",
+        "AP",
+        "AL",
+        "QRT",
+        "DMT",
+        "L"
+      ],
+      "description": "Type de livrable"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "approuve",
+        "approuve_commentaires",
+        "revise",
+        "resoumettre",
+        "refuse",
+        "annule"
+      ],
+      "default": "approuve"
+    },
+    "etat": {
+      "type": "string",
+      "enum": [
+        "initie",
+        "ferme"
+      ],
+      "default": "initie"
+    },
+    "reponse_attente": {
+      "type": "string",
+      "enum": [
+        "recu",
+        "en_attente",
+        "resolue"
+      ],
+      "default": "en_attente"
+    },
+    "charge_projet": {
+      "type": "string",
+      "description": "ID utilisateur"
+    },
+    "recu_de_user_id": {
+      "type": "string"
+    },
+    "recu_de_user_name": {
+      "type": "string"
+    },
+    "entrepreneur_responsable_id": {
+      "type": "string"
+    },
+    "entrepreneur_responsable_nom": {
+      "type": "string"
+    },
+    "created_by": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "gestionnaire_livrable_id": {
+      "type": "string"
+    },
+    "gestionnaire_livrable_name": {
+      "type": "string"
+    },
+    "heure_envoi": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "heure_reception_reponse": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "prive": {
+      "type": "boolean",
+      "default": false
+    },
+    "lieu_id": {
+      "type": "string"
+    },
+    "lieu_nom": {
+      "type": "string"
+    },
+    "emplacement_id": {
+      "type": "string",
+      "description": "Li\u00e9 \u00e0 DbLocale.lieux"
+    },
+    "contrat": {
+      "type": "string"
+    },
+    "date_echeance": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_soumission": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_soumettre_avant": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_reception": {
+      "type": "string",
+      "format": "date"
+    },
+    "heure_soumission": {
+      "type": "string",
+      "description": "ISO datetime ou HH:MM"
+    },
+    "flux_type_livrable_id": {
+      "type": "string"
+    },
+    "flux_etapes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "flux_nom": {
+      "type": "string",
+      "description": "Nom du flux de travail"
+    },
+    "flux_reponse": {
+      "type": "string",
+      "enum": [
+        "attente",
+        "recu"
+      ],
+      "default": "attente",
+      "description": "R\u00e9ponse du flux"
+    },
+    "flux_commentaire": {
+      "type": "string",
+      "description": "HTML \u2014 Commentaire flux de travail"
+    },
+    "flux_commentaire_attachments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "distribution": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "descriptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "contenu_html": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "description_attachments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "dessins_lies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "numero_mtq": {
+      "type": "string",
+      "description": "MTQ-XXXXXX (type AB)"
+    },
+    "numero_dmt": {
+      "type": "string",
+      "description": "DMT-XXXXXX (type DMT)"
+    },
+    "numero_qrt": {
+      "type": "string",
+      "description": "QRT-XXXX (type QRT)"
+    },
+    "numero_dossier": {
+      "type": "string",
+      "description": "D-XXX-XXX-XXX (QRT)"
+    },
+    "demandeur_qrt": {
+      "type": "string",
+      "description": "ID utilisateur demandeur QRT"
+    },
+    "verification_injection": {
+      "type": "object",
+      "description": "V\u00e9rification avant injection b\u00e9ton \u2014 conserv\u00e9 en DB"
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nom": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "taille": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "references_texte": {
+      "type": "string",
+      "description": "HTML \u2014 R\u00e9f\u00e9rences RichText"
+    },
+    "references_attachments": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Conserv\u00e9 pour r\u00e9trocompatibilit\u00e9"
+    },
+    "signature_client": {
+      "type": "string"
+    },
+    "signature_responsable": {
+      "type": "string"
+    },
+    "signatures_securisees": {
+      "type": "array",
+      "description": "Signatures \u00e9lectroniques s\u00e9curis\u00e9es",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personne": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "signed_at": {
+            "type": "string"
+          },
+          "signature_hash": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "soumettre_avant": {
+      "type": "string",
+      "format": "date",
+      "description": "Conserv\u00e9 pour r\u00e9trocompatibilit\u00e9"
+    }
+  },
+  "required": [
+    "projet_id",
+    "titre"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.charge_projet": "{{user.id}}"
+        },
+        {
+          "data.recu_de_user_id": "{{user.id}}"
+        },
+        {
+          "data.entrepreneur_responsable_id": {
+            "$in": "{{user.entrepreneur_ids}}"
+          }
+        },
+        {
+          "data.gestionnaire_livrable_id": "{{user.id}}"
+        },
+        {
+          "data.distribution": "{{user.email}}"
+        },
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "data.charge_projet": "{{user.id}}",
+          "data.is_locked": false
+        },
+        {
+          "data.gestionnaire_livrable_id": "{{user.id}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

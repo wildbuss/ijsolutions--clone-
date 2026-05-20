@@ -1,0 +1,163 @@
+{
+  "name": "ApprobationWorkflow",
+  "type": "object",
+  "properties": {
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "ODCP",
+        "BonTravail",
+        "Livrable",
+        "Reunion"
+      ],
+      "description": "Type de document soumis"
+    },
+    "document_id": {
+      "type": "string",
+      "description": "ID du document concern\u00e9"
+    },
+    "document_titre": {
+      "type": "string"
+    },
+    "document_numero": {
+      "type": "string"
+    },
+    "projet_id": {
+      "type": "string"
+    },
+    "projet_nom": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "brouillon",
+        "soumis",
+        "approuve_chef",
+        "approuve_directeur",
+        "refuse_chef",
+        "refuse_directeur"
+      ],
+      "default": "brouillon"
+    },
+    "soumis_par": {
+      "type": "string"
+    },
+    "soumis_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "chef_chantier": {
+      "type": "string",
+      "description": "Email ou nom du chef de chantier"
+    },
+    "chef_decision_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "chef_commentaire": {
+      "type": "string"
+    },
+    "directeur": {
+      "type": "string",
+      "description": "Email ou nom du directeur"
+    },
+    "directeur_decision_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "directeur_commentaire": {
+      "type": "string"
+    },
+    "montant": {
+      "type": "number",
+      "default": 0
+    },
+    "priorite": {
+      "type": "string",
+      "enum": [
+        "normale",
+        "urgente",
+        "critique"
+      ],
+      "default": "normale"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "document_type",
+    "document_id",
+    "projet_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.soumis_par": "{{user.email}}"
+        },
+        {
+          "data.chef_chantier": "{{user.email}}"
+        },
+        {
+          "data.directeur": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.soumis_par": "{{user.email}}"
+        },
+        {
+          "data.chef_chantier": "{{user.email}}"
+        },
+        {
+          "data.directeur": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

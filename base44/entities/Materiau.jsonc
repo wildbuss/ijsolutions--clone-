@@ -1,0 +1,53 @@
+{
+  "name": "Materiau",
+  "type": "object",
+  "properties": {
+    "nom": {
+      "type": "string"
+    },
+    "categorie": {
+      "type": "string"
+    },
+    "unite": {
+      "type": "string",
+      "description": "Ex: M\u00e8tre Carr\u00e9, Tonne, Unit\u00e9"
+    },
+    "prix_unitaire": {
+      "type": "number",
+      "default": 0,
+      "description": "Prix par unit\u00e9 en $"
+    },
+    "actif": {
+      "type": "boolean",
+      "default": true
+    },
+    "cree_par": {
+      "type": "string"
+    },
+    "cree_le": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "nom"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

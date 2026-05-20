@@ -1,0 +1,283 @@
+{
+  "name": "Observation",
+  "type": "object",
+  "properties": {
+    "titre": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string"
+    },
+    "type_observation": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "initie",
+        "ferme"
+      ],
+      "default": "initie"
+    },
+    "priorite": {
+      "type": "string",
+      "enum": [
+        "faible",
+        "moyen",
+        "eleve"
+      ],
+      "default": "moyen"
+    },
+    "date_observation": {
+      "type": "string",
+      "format": "date"
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "entreprise": {
+      "type": "string"
+    },
+    "rapporte_par": {
+      "type": "string"
+    },
+    "projet_id": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "description": "HTML"
+    },
+    "titre_description": {
+      "type": "string"
+    },
+    "article_reference_desc": {
+      "type": "string",
+      "description": "HTML"
+    },
+    "photos_description": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "actions_correctives": {
+      "type": "string"
+    },
+    "titre_mesure": {
+      "type": "string"
+    },
+    "article_reference_mesure": {
+      "type": "string",
+      "description": "HTML"
+    },
+    "photos_mesure": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "date_echeance": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "comportements_contributifs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "conditions_contributives": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dangers": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "distribution": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "plans_lies": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "signature_image": {
+      "type": "string"
+    },
+    "signature_date": {
+      "type": "string"
+    },
+    "signature_par": {
+      "type": "string"
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "cree_par": {
+      "type": "string"
+    },
+    "ferme_par": {
+      "type": "string"
+    },
+    "repondu_par": {
+      "type": "string"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "locked_at": {
+      "type": "string"
+    },
+    "locked_by": {
+      "type": "string"
+    },
+    "numero_projet": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "date_creation": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_notification": {
+      "type": "string",
+      "format": "date"
+    },
+    "personne_assignee": {
+      "type": "string"
+    },
+    "metier": {
+      "type": "string"
+    },
+    "origine": {
+      "type": "string"
+    },
+    "prive": {
+      "type": "boolean",
+      "default": false
+    },
+    "signatures_securisees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personne": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "signed_at": {
+            "type": "string"
+          },
+          "signature_hash": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "titre"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.personne_assignee": "{{user.full_name}}"
+        },
+        {
+          "data.distribution": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "inspecteur"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "data.personne_assignee": "{{user.full_name}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}",
+          "data.is_locked": false
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

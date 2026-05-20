@@ -1,0 +1,185 @@
+{
+  "name": "Reunion",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string",
+      "description": "Ex: REU-00001"
+    },
+    "titre": {
+      "type": "string"
+    },
+    "date_reunion": {
+      "type": "string",
+      "format": "date"
+    },
+    "heure_debut": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "heure_fin": {
+      "type": "string",
+      "description": "HH:MM"
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "prenom": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "telephone": {
+            "type": "string"
+          },
+          "avatar_url": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "points_discussion": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "numero": {
+            "type": "number"
+          },
+          "titre": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes_generales": {
+      "type": "string"
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "signature_image": {
+      "type": "string"
+    },
+    "signature_date": {
+      "type": "string"
+    },
+    "signature_par": {
+      "type": "string"
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "pdf_url": {
+      "type": "string"
+    },
+    "sync_statut": {
+      "type": "string",
+      "default": "pending"
+    },
+    "sync_date": {
+      "type": "string"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "locked_at": {
+      "type": "string"
+    },
+    "locked_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "projet_id",
+    "titre"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.participants.email": "{{user.email}}"
+        },
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.participants.email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

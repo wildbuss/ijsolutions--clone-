@@ -1,0 +1,192 @@
+{
+  "name": "DbLocale",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string",
+      "description": "ID du projet associ\u00e9"
+    },
+    "lieux": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Lieux du chantier"
+    },
+    "classifications": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Classifications des travailleurs"
+    },
+    "types_temps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types de temps (R\u00e9gulier, Suppl\u00e9mentaire\u2026)"
+    },
+    "primes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types de primes"
+    },
+    "contrats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Num\u00e9ros ou noms de contrats"
+    },
+    "methodes_comptables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "M\u00e9thodes comptables pour ODCP (Forfait, Co\u00fbt + marge\u2026)"
+    },
+    "impacts_echeancier": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Impacts sur l'\u00e9ch\u00e9ancier pour ODCP"
+    },
+    "metiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nom": {
+            "type": "string"
+          },
+          "taux_horaire": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "M\u00e9tiers avec taux horaire par d\u00e9faut"
+    },
+    "equipements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nom": {
+            "type": "string"
+          },
+          "unite": {
+            "type": "string"
+          },
+          "prix": {
+            "type": "number"
+          },
+          "taux_heure": {
+            "type": "number"
+          },
+          "taux_jour": {
+            "type": "number"
+          },
+          "taux_semaine": {
+            "type": "number"
+          },
+          "taux_mois": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "materiaux": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "nom": {
+            "type": "string"
+          },
+          "unite": {
+            "type": "string"
+          },
+          "prix": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "nums_facture": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Num\u00e9ros de facture r\u00e9utilisables"
+    },
+    "types_observation": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Types d'observation SSTE (liste configurable)"
+    },
+    "entreprises": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Entrepreneurs / entreprises pour les observations SSTE"
+    }
+  },
+  "required": [
+    "projet_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "data.projet_id": null
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

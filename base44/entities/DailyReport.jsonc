@@ -1,0 +1,126 @@
+{
+  "name": "DailyReport",
+  "type": "object",
+  "properties": {
+    "numero": {
+      "type": "string"
+    },
+    "dossier_id": {
+      "type": "string"
+    },
+    "dossier_titre": {
+      "type": "string"
+    },
+    "projet_id": {
+      "type": "string"
+    },
+    "projet_nom": {
+      "type": "string"
+    },
+    "numero_projet": {
+      "type": "string"
+    },
+    "date_rapport": {
+      "type": "string",
+      "format": "date"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "brouillon",
+        "soumis",
+        "approuve"
+      ],
+      "default": "brouillon"
+    },
+    "meteo": {
+      "type": "string"
+    },
+    "temperature": {
+      "type": "string"
+    },
+    "redacteur_id": {
+      "type": "string"
+    },
+    "redacteur_nom": {
+      "type": "string"
+    },
+    "notes_generales": {
+      "type": "string"
+    },
+    "pdf_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "dossier_id",
+    "date_rapport"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.redacteur_id": "{{user.id}}"
+        },
+        {
+          "data.dossier_id": {
+            "$in": "{{user.dossiers}}"
+          }
+        },
+        {
+          "data.projet_id": {
+            "$in": "{{user.projects}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.redacteur_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

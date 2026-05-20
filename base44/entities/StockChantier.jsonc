@@ -1,0 +1,77 @@
+{
+  "name": "StockChantier",
+  "type": "object",
+  "properties": {
+    "projet_id": {
+      "type": "string"
+    },
+    "nom": {
+      "type": "string",
+      "description": "Nom du mat\u00e9riau ou \u00e9quipement"
+    },
+    "categorie": {
+      "type": "string",
+      "enum": [
+        "materiau",
+        "equipement",
+        "outil",
+        "consommable"
+      ],
+      "default": "materiau"
+    },
+    "unite": {
+      "type": "string",
+      "description": "m\u00b2, m\u00b3, kg, u, l, etc."
+    },
+    "quantite_stock": {
+      "type": "number",
+      "default": 0
+    },
+    "quantite_min": {
+      "type": "number",
+      "default": 0,
+      "description": "Seuil d'alerte minimum"
+    },
+    "prix_unitaire": {
+      "type": "number",
+      "default": 0
+    },
+    "fournisseur": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "mouvements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "entree",
+              "sortie"
+            ]
+          },
+          "quantite": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "nom"
+  ]
+}

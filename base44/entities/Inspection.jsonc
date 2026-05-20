@@ -1,0 +1,296 @@
+{
+  "name": "Inspection",
+  "type": "object",
+  "properties": {
+    "titre": {
+      "type": "string"
+    },
+    "numero": {
+      "type": "string"
+    },
+    "type_inspection": {
+      "type": "string"
+    },
+    "type_inspection_id": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "planifi\u00e9e",
+        "en_cours",
+        "compl\u00e9t\u00e9e",
+        "annul\u00e9e"
+      ],
+      "default": "planifi\u00e9e"
+    },
+    "closed_by_name": {
+      "type": "string"
+    },
+    "closed_at": {
+      "type": "string"
+    },
+    "date_inspection": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_prevue": {
+      "type": "string",
+      "format": "date"
+    },
+    "date_echeance": {
+      "type": "string",
+      "format": "date"
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "lieu_id": {
+      "type": "string"
+    },
+    "metier_id": {
+      "type": "string"
+    },
+    "metier_nom": {
+      "type": "string"
+    },
+    "section_devis_id": {
+      "type": "string"
+    },
+    "section_devis_nom": {
+      "type": "string"
+    },
+    "inspecteur": {
+      "type": "string"
+    },
+    "point_contact": {
+      "type": "string"
+    },
+    "entrepreneur_id": {
+      "type": "string"
+    },
+    "entrepreneur_nom": {
+      "type": "string"
+    },
+    "personnes_assignees": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "projet_id": {
+      "type": "string"
+    },
+    "projet_nom": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "observations_count": {
+      "type": "number",
+      "default": 0
+    },
+    "actions_requises": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cree_par": {
+      "type": "string"
+    },
+    "cree_par_name": {
+      "type": "string"
+    },
+    "ferme_par": {
+      "type": "string"
+    },
+    "plans_lies": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "total_articles": {
+      "type": "number",
+      "default": 0
+    },
+    "total_conforme": {
+      "type": "number",
+      "default": 0
+    },
+    "total_deficient": {
+      "type": "number",
+      "default": 0
+    },
+    "total_so": {
+      "type": "number",
+      "default": 0
+    },
+    "total_neutre": {
+      "type": "number",
+      "default": 0
+    },
+    "sections": {
+      "type": "array",
+      "description": "Sections d'inspection avec articles",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nom": {
+            "type": "string"
+          },
+          "ordre": {
+            "type": "number"
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "numero": {
+                  "type": "string"
+                },
+                "titre": {
+                  "type": "string"
+                },
+                "reponse": {
+                  "type": "string"
+                },
+                "reponse_at": {
+                  "type": "string"
+                },
+                "reponse_by": {
+                  "type": "string"
+                },
+                "activite_log": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "commentaires": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "photos": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "pieces_jointes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "points_inspection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "categorie": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "statut": {
+            "type": "string",
+            "enum": [
+              "conforme",
+              "non_conforme",
+              "na"
+            ]
+          },
+          "commentaire": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "signature_image": {
+      "type": "string"
+    },
+    "signature_date": {
+      "type": "string"
+    },
+    "signature_par": {
+      "type": "string"
+    },
+    "statut_formulaire": {
+      "type": "string",
+      "default": "brouillon"
+    },
+    "signature_inspecteur": {
+      "type": "string"
+    },
+    "is_locked": {
+      "type": "boolean",
+      "default": false
+    },
+    "locked_at": {
+      "type": "string"
+    },
+    "locked_by": {
+      "type": "string"
+    },
+    "signatures_securisees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "personne": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "date": {
+            "type": "string"
+          },
+          "signed_at": {
+            "type": "string"
+          },
+          "signature_hash": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "titre"
+  ]
+}

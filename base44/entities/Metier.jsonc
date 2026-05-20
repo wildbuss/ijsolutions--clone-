@@ -1,0 +1,55 @@
+{
+  "name": "Metier",
+  "type": "object",
+  "properties": {
+    "nom": {
+      "type": "string"
+    },
+    "taux_hr": {
+      "type": "number",
+      "default": 0,
+      "description": "Taux horaire en $"
+    },
+    "prime_defaut": {
+      "type": "number",
+      "default": 0,
+      "description": "Prime par d\u00e9faut en $"
+    },
+    "type_temps_defaut": {
+      "type": "string",
+      "description": "Ex: R\u00e9gulier, Overtime, Double"
+    },
+    "actif": {
+      "type": "boolean",
+      "default": true
+    },
+    "cree_par": {
+      "type": "string"
+    },
+    "cree_le": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "nom"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {},
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

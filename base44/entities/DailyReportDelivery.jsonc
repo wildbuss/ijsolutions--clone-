@@ -1,0 +1,99 @@
+{
+  "name": "DailyReportDelivery",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "dossier_id": {
+      "type": "string"
+    },
+    "heure": {
+      "type": "string"
+    },
+    "fournisseur": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "quantite": {
+      "type": "string"
+    },
+    "unite": {
+      "type": "string"
+    },
+    "bon_livraison": {
+      "type": "string"
+    },
+    "commentaires": {
+      "type": "string"
+    },
+    "pieces_jointes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "report_id",
+    "dossier_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.dossier_id": {
+            "$in": "{{user.dossiers}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

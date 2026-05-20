@@ -1,0 +1,123 @@
+{
+  "name": "FinanceActivity",
+  "type": "object",
+  "properties": {
+    "dossier_id": {
+      "type": "string"
+    },
+    "dossier_titre": {
+      "type": "string"
+    },
+    "numero_projet": {
+      "type": "string"
+    },
+    "code_activite": {
+      "type": "string"
+    },
+    "nom": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspendue",
+        "terminee"
+      ],
+      "default": "active"
+    },
+    "max_heures": {
+      "type": "number",
+      "default": 0
+    },
+    "heures_utilisees_cache": {
+      "type": "number",
+      "default": 0
+    },
+    "heures_restantes_cache": {
+      "type": "number",
+      "default": 0
+    },
+    "finance_activity_id": {
+      "type": "string"
+    },
+    "responsable_id": {
+      "type": "string"
+    },
+    "responsable_nom": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "nom",
+    "dossier_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.responsable_id": "{{user.id}}"
+        },
+        {
+          "data.dossier_id": {
+            "$in": "{{user.dossiers}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.responsable_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

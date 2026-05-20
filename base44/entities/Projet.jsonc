@@ -1,0 +1,87 @@
+{
+  "name": "Projet",
+  "type": "object",
+  "properties": {
+    "azure_group_id": {
+      "type": "string",
+      "description": "ID du groupe Azure AD"
+    },
+    "numero": {
+      "type": "string",
+      "description": "Num\u00e9ro de projet, ex: 20-5829"
+    },
+    "nom": {
+      "type": "string",
+      "description": "Nom du projet"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Nom complet affich\u00e9, ex: 20-5829_MTQ_2503-19-0210"
+    },
+    "description": {
+      "type": "string"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "actif",
+        "termin\u00e9",
+        "suspendu"
+      ],
+      "default": "actif"
+    }
+  },
+  "required": [
+    "display_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.azure_group_id": {
+            "$in": "{{user.groups}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.azure_group_id": {
+            "$in": "{{user.groups}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

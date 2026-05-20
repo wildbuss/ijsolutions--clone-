@@ -1,0 +1,91 @@
+{
+  "name": "DailyReportDelay",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "dossier_id": {
+      "type": "string"
+    },
+    "type_retard": {
+      "type": "string"
+    },
+    "heure_debut": {
+      "type": "string"
+    },
+    "heure_fin": {
+      "type": "string"
+    },
+    "duree": {
+      "type": "number",
+      "default": 0
+    },
+    "lieu": {
+      "type": "string"
+    },
+    "commentaires": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "report_id",
+    "dossier_id"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "data.dossier_id": {
+            "$in": "{{user.dossiers}}"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "gestionnaire"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

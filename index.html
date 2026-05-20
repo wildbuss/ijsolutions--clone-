@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="https://media.base44.com/images/public/69e5e12dfa74f3c6b8c1ecc2/dc7652360_2L-INTERLAG.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.json" />
+    <title>Interlag Construction</title>
+    <meta name="description" content="Gestion de chantier — Interlag Construction" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        const root = document.documentElement;
+        let theme = localStorage.getItem('interlag_dark') === 'true' ? 'dark' : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        let bgStyle = localStorage.getItem('interlag_bg') || 'blue';
+
+        root.classList.toggle('dark', theme === 'dark');
+        root.setAttribute('data-theme', theme);
+        root.setAttribute('data-bg-style', bgStyle);
+      })();
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+    </body>
+    </html>

@@ -1,0 +1,99 @@
+{
+  "name": "DailyReportApproval",
+  "type": "object",
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "description": "ID du rapport journalier"
+    },
+    "dossier_id": {
+      "type": "string",
+      "description": "ID du dossier finance"
+    },
+    "projet_id": {
+      "type": "string",
+      "description": "ID du projet"
+    },
+    "rapport_numero": {
+      "type": "string",
+      "description": "Num\u00e9ro du rapport"
+    },
+    "statut": {
+      "type": "string",
+      "enum": [
+        "en_attente",
+        "approuve",
+        "rejete"
+      ],
+      "default": "en_attente",
+      "description": "Statut de validation"
+    },
+    "soumis_par": {
+      "type": "string",
+      "description": "Email de la personne qui a soumis"
+    },
+    "soumis_le": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date de soumission"
+    },
+    "valide_par": {
+      "type": "string",
+      "description": "Email du superviseur qui a valid\u00e9"
+    },
+    "valide_le": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date de validation"
+    },
+    "rejet_par": {
+      "type": "string",
+      "description": "Email du superviseur qui a rejet\u00e9"
+    },
+    "rejet_le": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date de rejet"
+    },
+    "motif_rejet": {
+      "type": "string",
+      "description": "Raison du rejet"
+    },
+    "commentaire_validation": {
+      "type": "string",
+      "description": "Commentaire du superviseur"
+    },
+    "historique": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "soumission",
+              "approbation",
+              "rejet",
+              "retour_brouillon"
+            ]
+          },
+          "par": {
+            "type": "string"
+          },
+          "le": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "commentaire": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Historique des actions"
+    }
+  },
+  "required": [
+    "report_id",
+    "dossier_id"
+  ]
+}

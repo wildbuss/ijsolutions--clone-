@@ -1,0 +1,56 @@
+{
+  "name": "FinanceAttachment",
+  "type": "object",
+  "properties": {
+    "dossier_id": {
+      "type": "string",
+      "description": "ID du dossier Finance parent"
+    },
+    "dossier_numero": {
+      "type": "string",
+      "description": "Num\u00e9ro du dossier (snapshot)"
+    },
+    "dossier_titre": {
+      "type": "string",
+      "description": "Titre du dossier (snapshot)"
+    },
+    "fichier_nom": {
+      "type": "string",
+      "description": "Nom original du fichier"
+    },
+    "fichier_url": {
+      "type": "string",
+      "description": "URL du fichier dans Azure Blob Storage"
+    },
+    "fichier_type": {
+      "type": "string",
+      "description": "Type MIME du fichier (image/jpeg, application/pdf, etc.)"
+    },
+    "fichier_taille": {
+      "type": "number",
+      "description": "Taille du fichier en bytes"
+    },
+    "type_document": {
+      "type": "string",
+      "enum": [
+        "photo",
+        "facture",
+        "contrat",
+        "plan",
+        "autre"
+      ],
+      "default": "autre",
+      "description": "Cat\u00e9gorie du document"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes optionnelles sur le document"
+    }
+  },
+  "required": [
+    "dossier_id",
+    "fichier_nom",
+    "fichier_url",
+    "fichier_type"
+  ]
+}
